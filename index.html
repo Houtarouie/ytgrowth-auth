@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head><title>YTGROWTH Auth</title>
+<style>
+  body{background:#080808;font-family:sans-serif;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;}
+  .box{background:#0F0F0F;border:1px solid #FF4444;border-radius:12px;padding:32px;max-width:600px;width:90%;text-align:center;}
+  h2{color:#FF4444;font-size:1.4rem;margin-bottom:12px;}
+  p{color:#888;font-size:0.85rem;margin-bottom:16px;}
+  .token{background:#141414;border:1px solid #333;border-radius:8px;padding:12px;color:#00FF88;font-family:monospace;font-size:0.75rem;word-break:break-all;text-align:left;margin-bottom:16px;}
+  button{background:#FF4444;color:#fff;border:none;padding:10px 24px;border-radius:8px;cursor:pointer;font-size:0.9rem;}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>▶ YTGROWTH</h2>
+  <p id="msg">Reading your access token...</p>
+  <div class="token" id="tokenBox">-</div>
+  <button onclick="copy()">Copy Token</button>
+</div>
+<script>
+  const hash = new URLSearchParams(window.location.hash.slice(1));
+  const token = hash.get('access_token');
+  if(token){
+    document.getElementById('msg').textContent = 'Your access token — copy it and paste it into YTGROWTH:';
+    document.getElementById('tokenBox').textContent = token;
+  } else {
+    document.getElementById('msg').textContent = 'No token found. Make sure you came from the YTGROWTH app.';
+  }
+  function copy(){ navigator.clipboard.writeText(document.getElementById('tokenBox').textContent); }
+</script>
+</body>
+</html>
